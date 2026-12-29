@@ -53,6 +53,7 @@ class RecyclerViewAdapterBuilderTest {
         assertThat(adapter).isInstanceOf(RecyclerViewPagingDataAdapter::class.java)
     }
 
+    /** Verifies adapter builder resolves conditional view types for the same item class. */
     @Test
     fun `Should resolve view type by condition for same item type`() {
         // GIVEN
@@ -93,6 +94,7 @@ class RecyclerViewAdapterBuilderTest {
         assertThat(manager.getItemViewType(2, Any())).isEqualTo(2)
     }
 
+    /** Verifies adapter builder resolves item predicates and falls back when unmatched. */
     @Test
     fun `Should resolve item condition and unconditional fallback`() {
         // GIVEN

@@ -145,6 +145,7 @@ class RecyclerViewHolderRendererTest {
         verify(onBoundListener).invoke(viewHolder, position, item, payloads)
     }
 
+    /** Verifies view type resolution using a position-based condition. */
     @Test
     fun `Should return view type based on position condition`() {
         // GIVEN
@@ -167,6 +168,7 @@ class RecyclerViewHolderRendererTest {
         assertThat(renderer.getItemViewType(2, Any())).isEqualTo(subViewType)
     }
 
+    /** Verifies view type resolution using an item-based condition. */
     @Test
     fun `Should return view type based on item condition`() {
         // GIVEN
@@ -188,6 +190,7 @@ class RecyclerViewHolderRendererTest {
             .isEqualTo(subViewType)
     }
 
+    /** Verifies fallback to an unconditional registration when conditions do not match. */
     @Test
     fun `Should use unconditional registration as fallback`() {
         // GIVEN
@@ -206,6 +209,7 @@ class RecyclerViewHolderRendererTest {
         assertThat(renderer.getItemViewType(Any())).isEqualTo(2)
     }
 
+    /** Verifies an exception is thrown when no conditional registration matches. */
     @Test
     fun `Should throw when no condition matches`() {
         // GIVEN
@@ -222,6 +226,7 @@ class RecyclerViewHolderRendererTest {
         assertThat(exception.message).contains("position 2")
     }
 
+    /** Verifies bind listener invocation for the matched conditional view type. */
     @Test
     fun `Should notify bind listener of matched view type`() {
         // GIVEN
@@ -249,6 +254,7 @@ class RecyclerViewHolderRendererTest {
         verify(subListener, never()).invoke(viewHolder, 1, item)
     }
 
+    /** Verifies payload bind listener invocation for the matched conditional view type. */
     @Test
     fun `Should notify bind listener with payload of matched view type`() {
         // GIVEN

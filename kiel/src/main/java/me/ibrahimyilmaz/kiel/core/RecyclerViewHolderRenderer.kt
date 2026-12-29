@@ -20,6 +20,7 @@ class RecyclerViewHolderRenderer<T : Any, VH : RecyclerViewHolder<T>>(
             SimpleArrayMap()
 ) {
 
+    /** Returns the layout resource view type registered for [t]. */
     fun getItemViewType(t: T): Int {
         val conditions = viewTypeConditions[t.javaClass]
         if (!conditions.isNullOrEmpty()) {
@@ -35,6 +36,7 @@ class RecyclerViewHolderRenderer<T : Any, VH : RecyclerViewHolder<T>>(
         }
     }
 
+    /** Returns the layout resource view type matching [position] and [item]. */
     fun getItemViewType(position: Int, item: T): Int {
         val conditions = viewTypeConditions[item.javaClass]
         if (conditions.isNullOrEmpty()) {

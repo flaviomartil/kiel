@@ -86,6 +86,7 @@ class AdapterBuilder<T : Any> {
         )
     }
 
+    /** Registers a layout resource and optional condition predicate for [type]. */
     fun registerViewTypeCondition(
         type: Class<*>,
         layoutResource: Int,

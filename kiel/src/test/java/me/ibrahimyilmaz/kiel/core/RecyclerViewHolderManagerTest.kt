@@ -75,6 +75,7 @@ class RecyclerViewHolderManagerTest {
         verify(renderer).getItemViewType(item)
     }
 
+    /** Verifies the manager delegates position and item view type resolution. */
     @Test
     fun `Should return viewType for the given position and item`() {
         // GIVEN
